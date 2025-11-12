@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border-bottom: 2px solid #d4af37;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .nav-links a:active {
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #d4af37;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Blog Grid */
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .blog-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: #d4af37;
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+            color: #fff;
+        }
+
+        .blog-excerpt {
+            color: #ccc;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* New Post Button */
+        .new-post-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+        }
+
+        .new-post-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid #d4af37;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            border-top: 2px solid #d4af37;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1a1a1a;
+                flex-direction: column;
+                padding: 1rem;
+                display: none;
+                border-bottom: 2px solid #d4af37;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .new-post-btn {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.8rem 1.2rem;
+            }
+
+            .modal.active {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Luxe</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="navigate('home')">Home</a></li>
+                <li><a onclick="navigate('blog')">Blog</a></li>
+                <li><a onclick="navigate('about')">About</a></li>
+                <li><a onclick="navigate('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Luxe Blog</h1>
+        <p>Discover stories, insights, and inspiration</p>
+        <div class="search-container">
+            <input type="text" class="search-bar" id="searchBar" placeholder="Search articles..." onkeyup="searchBlogs()">
+        </div>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="blog-container">
+        <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+    <!-- New Post Button -->
+    <button class="new-post-btn" onclick="openModal()">+ New Post</button>
+
+    <!-- Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 style="color: #d4af37; margin-bottom: 1.5rem;">Create New Post</h2>
+            <form onsubmit="addPost(event)">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="postCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Lifestyle">Lifestyle</option>
+                        <option value="Business">Business</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Design">Design</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Excerpt</label>
+                    <textarea id="postExcerpt" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Publish Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Luxe Blog. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let blogs = [
+            {
+                id: 1,
+                title: "The Future of Web Design",
+                category: "Design",
+                excerpt: "Exploring the latest trends and technologies shaping the future of web design and user experience.",
+                date: "Nov 10, 2024",
+                icon: "✨"
+            },
+            {
+                id: 2,
+                title: "Mastering JavaScript",
+                category: "Technology",
+                excerpt: "A comprehensive guide to advanced JavaScript concepts and best practices for modern development.",
+                date: "Nov 8, 2024",
+                icon: "💻"
+            },
+            {
+                id: 3,
+                title: "Minimalist Living Guide",
+                category: "Lifestyle",
+                excerpt: "Discover how to simplify your life and focus on what truly matters with minimalist principles.",
+                date: "Nov 5, 2024",
+                icon: "🌿"
+            },
+            {
+                id: 4,
+                title: "Building Scalable Apps",
+                category: "Technology",
+                excerpt: "Learn the architecture patterns and strategies for building applications that scale efficiently.",
+                date: "Nov 3, 2024",
+                icon: "🚀"
+            },
+            {
+                id: 5,
+                title: "Remote Work Success",
+                category: "Business",
+                excerpt: "Tips and strategies for thriving in a remote work environment and maintaining productivity.",
+                date: "Nov 1, 2024",
+                icon: "🏠"
+            },
+            {
+                id: 6,
+                title: "Hidden Gems of Europe",
+                category: "Travel",
+                excerpt: "Discover the most beautiful and underrated destinations across the European continent.",
+                date: "Oct 28, 2024",
+                icon: "✈️"
+            }
+        ];
+
+        function renderBlogs(blogsToRender = blogs) {
+            const blogGrid = document.getElementById('blogGrid');
+            blogGrid.innerHTML = blogsToRender.map(blog => `
+                <div class="blog-card">
+                    <div class="blog-image">${blog.icon}</div>
+                    <div class="blog-content">
+                        <span class="blog-category">${blog.category}</span>
+                        <h3 class="blog-title">${blog.title}</h3>
+                        <p class="blog-excerpt">${blog.excerpt}</p>
+                        <div class="blog-meta">
+                            <span>${blog.date}</span>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function navigate(section) {
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top for demo (you can add actual sections later)
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('Navigating to:', section);
+        }
+
+        function openModal() {
+            document.getElementById('postModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('postModal').classList.remove('active');
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postCategory').value = '';
+            document.getElementById('postExcerpt').value = '';
+        }
+
+        function addPost(e) {
+            e.preventDefault();
+            const icons = ['✨', '💎', '🎯', '🌟', '💫', '🔥', '🎨', '📱'];
+            const newPost = {
+                id: blogs.length + 1,
+                title: document.getElementById('postTitle').value,
+                category: document.getElementById('postCategory').value,
+                excerpt: document.getElementById('postExcerpt').value,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                icon: icons[Math.floor(Math.random() * icons.length)]
+            };
+            blogs.unshift(newPost);
+            renderBlogs();
+            closeModal();
+        }
+
+        function searchBlogs() {
+            const searchTerm = document.getElementById('searchBar').value.toLowerCase();
+            const filtered = blogs.filter(blog => 
+                blog.title.toLowerCase().includes(searchTerm) ||
+                blog.category.toLowerCase().includes(searchTerm) ||
+                blog.excerpt.toLowerCase().includes(searchTerm)
+            );
+            renderBlogs(filtered);
+        }
+
+        // Initial render
+        renderBlogs();
+    </script>
+</body>
+</html>
